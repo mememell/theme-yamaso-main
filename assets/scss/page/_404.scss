@@ -1,0 +1,80 @@
+@use "../global/" as *;
+
+.page-404 {
+  margin-top: rem(24);
+  @include mq(sp) {
+    margin-top: rem(16);
+  }
+  &__inner {
+    background: url(../images/404/404-bg.webp) no-repeat center center / cover;
+    padding-block: rem(40) rem(80);
+    padding-inline: rem(80);
+    @include mq(sp) {
+      padding: rem(40) rem(30);
+    }
+  }
+  &__title {
+    font-size: rem(80);
+    font-weight: 300;
+    font-family: $alegreya-sans;
+    color: $white;
+    text-align: center;
+    @include mq(sp) {
+      font-size: rem(48);
+    }
+  }
+  &__content {
+    margin-top: rem(24);
+    background: $white;
+    max-width: 1120px;
+    padding-block: rem(40);
+    padding-inline: rem(80);
+    margin-inline: auto;
+    @include mq(sp) {
+      margin-top: rem(0);
+      max-width: 100%;
+      padding: rem(40) rem(16);
+    }
+  }
+  &__text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 175%;
+    letter-spacing: lts-em(0.8, 16);
+    color: $text;
+    text-align: center;
+    @include mq(sp) {
+      font-size: rem(14);
+      text-align: left;
+      span {
+        display: inline;
+      }
+    }
+  }
+  &__button {
+    margin-top: rem(40);
+    width: 220px;
+    margin-inline: auto;
+    padding: rem(12) rem(24);
+
+    @include mq(sp) {
+      margin-top: rem(24);
+      width: rem(220);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        .page-404__link {
+          color: $navy;
+        }
+      }
+    }
+  }
+  &__link {
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: lts-em(0.8, 16);
+  }
+}

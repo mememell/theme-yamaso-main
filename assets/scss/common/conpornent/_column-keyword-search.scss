@@ -1,0 +1,123 @@
+@use "../../global/" as *;
+
+.column-keyword-search {
+  margin-inline: auto;
+  margin-top: rem(40);
+  max-width: calc(1120px + rem(80 * 2));
+  padding-inline: rem(80);
+
+  @include mq(sp) {
+    margin-top: rem(24);
+    padding-inline: rem(16);
+  }
+
+  &__inner {
+    // background: #f0fafe;
+    margin-inline: auto;
+    padding: rem(0) rem(72) rem(40);
+
+    @include mq(sp) {
+      padding: rem(16);
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+  }
+
+  &__label {
+    align-items: center;
+    color: $text;
+    display: inline-flex;
+    font-size: max(rem(16), 14px);
+    font-weight: 700;
+    gap: rem(8);
+    letter-spacing: lts-em(0.8, 16);
+    line-height: 1.4;
+  }
+
+  &__label-icon {
+    flex-shrink: 0;
+    height: rem(24);
+    width: rem(24);
+  }
+
+  &__field {
+    align-items: stretch;
+    background: $white;
+    border: 1px solid #d9d9d9;
+    border-radius: rem(8);
+    display: flex;
+    min-height: rem(48);
+    overflow: hidden;
+  }
+
+  &__input {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: $text;
+    flex: 1;
+    font-size: max(rem(16), 16px);
+    line-height: 1.4;
+    min-height: rem(46);
+    min-width: 0;
+    outline: none;
+    padding-block: rem(10);
+    padding-inline: rem(16) rem(8);
+    width: 100%;
+
+    &::placeholder {
+    }
+
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+
+  &__icon-btn {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    justify-content: center;
+    min-height: rem(46);
+    min-width: rem(56);
+    padding-inline: rem(16);
+    transition: opacity 0.2s ease;
+
+    img {
+      display: block;
+      height: rem(24);
+      width: rem(24);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+  }
+
+  &__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(16);
+    justify-content: center;
+  }
+
+  &__reset {
+    text-decoration: none;
+    width: max(rem(220), 160px);
+
+    @include mq(sp) {
+      width: 100%;
+    }
+  }
+}

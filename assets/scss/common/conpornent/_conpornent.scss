@@ -1,0 +1,119 @@
+@use "../../global" as *;
+
+/* ========================================
+お気に入り
+======================================== */
+
+:where(.c-favorite) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  .c-favorite__icon {
+    width: rem(32);
+    aspect-ratio: 1 / 1;
+    transition: 0.3s;
+  }
+  .c-favorite__text {
+    font-size: max(rem(10), 10px);
+    font-weight: 700;
+    letter-spacing: lts-em(0.5, 10);
+    color: $white;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      .header__favorite-icon,
+      .footer__contact-favorite-icon {
+        transform: rotate(45deg);
+        transition: 0.3s;
+      }
+    }
+  }
+}
+
+/* ========================================
+サブヘッダー
+======================================== */
+.sub-head-bg {
+  margin-inline: rem(24);
+  margin-top: rem(24);
+  height: rem(171);
+  position: relative;
+  @include mq(sp) {
+    margin-inline: rem(0);
+    margin-top: rem(0);
+    height: rem(103);
+  }
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      #00aae7 -9.59%,
+      #00aae7 4.58%,
+      #0087cd 39.24%,
+      #0054a6 96.35%,
+      #004097 124.41%,
+      #004097 130.73%
+    );
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.sub-head {
+  margin-top: rem(24);
+  margin-inline: rem(24);
+  @include mq(sp) {
+    margin: 0;
+  }
+  &__inner {
+    height: rem(347);
+    aspect-ratio: 1392/347;
+    width: 100%;
+    background: url(../images/subhead-bg.webp) no-repeat center center / cover;
+    padding-left: rem(56);
+    padding-bottom: rem(40);
+    display: flex;
+    align-items: flex-end;
+    @include mq(sp) {
+      aspect-ratio: 375/177;
+      height: rem(177);
+      background: url(../images/subhead-bg-sp.webp) no-repeat center center /
+        cover;
+      padding-left: rem(38);
+      padding-bottom: rem(16);
+    }
+  }
+
+  &__hgroup {
+    display: flex;
+    align-items: flex-end;
+    gap: rem(16);
+    @include mq(sp) {
+      gap: rem(8);
+    }
+  }
+  &__title {
+    font-size: rem(80);
+    color: $white;
+    font-weight: 300;
+    font-family: $alegreya-sans;
+    @include mq(sp) {
+      font-size: rem(48);
+    }
+  }
+  &__description {
+    font-size: 20px;
+    font-weight: 500;
+    color: $white;
+    padding-block: rem(20);
+    @include mq(sp) {
+      font-size: rem(16);
+      padding-block: rem(10);
+    }
+  }
+}

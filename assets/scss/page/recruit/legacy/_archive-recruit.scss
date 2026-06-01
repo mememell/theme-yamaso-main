@@ -1,0 +1,642 @@
+@use "../../../global/" as *;
+
+.archive-recruit {
+  &__hero {
+    // overflow: hidden;
+    padding-top: max(rem(170), 115px);
+    position: relative;
+    &::before {
+      content: "";
+      z-index: 0;
+      pointer-events: none;
+      position: absolute;
+      top: rem(24);
+      left: 50%;
+      transform: translateX(-50%);
+      display: block;
+      width: 96%;
+      margin-inline: auto;
+      aspect-ratio: 1392 / 564;
+      height: auto;
+      opacity: 0.1;
+      max-height: rem(564);
+      min-height: 340px;
+      @include mq(sp) {
+        top: 0;
+        width: 100%;
+        aspect-ratio: 375/314;
+        max-height: auto;
+        min-height: auto;
+      }
+    }
+    @include mq(sp) {
+      padding-block: rem(87) rem(0);
+    }
+    .splide__track {
+      overflow-x: hidden;
+      padding-bottom: rem(36);
+    }
+
+    /* スライド共通のスタイル */
+    .splide__slide img {
+      opacity: 0.3; /* 左右のスライドを薄くする */
+      transform: scale(0.9); /* 左右のスライドを小さくする */
+      transition: 0.5s; /* ゆっくり小さくさせる */
+      box-shadow: rem(13) rem(20) rem(26) rgba(0, 64, 151, 0.14);
+    }
+    /* アクティブなスライドのスタイル */
+    .splide__slide.is-active img {
+      opacity: 1; /* 中央のスライドは薄くしない */
+      transform: scale(1); /* 中央のスライドは小さくしない */
+      z-index: 1; /* 中央のスライドを一番上にする */
+    }
+    /* スライドのサイズ調整 */
+    .splide__slide img {
+      height: auto;
+      width: rem(915);
+      aspect-ratio: 915 / 343;
+      @include mq(sp) {
+        width: rem(311);
+        aspect-ratio: 311/171;
+      }
+    }
+    .splide__pagination {
+      gap: rem(16);
+    }
+    .splide__pagination__page {
+      background: $white;
+      margin: 0;
+      border: none;
+      @include mq(sp) {
+        width: rem(5);
+        height: rem(5);
+      }
+      &.is-active {
+        background: radial-gradient(
+          70.87% 70.16% at 60.57% 24.08%,
+          #00aae7 0%,
+          #00aae7 10.1%,
+          #0087cd 34.8%,
+          #0054a6 75.5%,
+          #004097 95.5%,
+          #004097 100%
+        );
+      }
+    }
+
+    &-controls {
+      position: relative;
+      z-index: 1;
+      padding-bottom: rem(24);
+      align-items: center;
+      display: flex;
+      gap: rem(16);
+      justify-content: center;
+      margin-top: rem(-20);
+
+      @include mq(sp) {
+        gap: rem(16);
+        margin-top: rem(-32);
+      }
+    }
+
+    &-nav-btn {
+      appearance: none;
+      border: none;
+      aspect-ratio: 1 / 1;
+      background-color: transparent;
+      background-image: url(../images/recruit/recruit-slide-arrow.webp);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      cursor: pointer;
+      flex-shrink: 0;
+      height: max(rem(34), 20px);
+      width: max(rem(34), 20px);
+      @include mq(sp) {
+        height: rem(24);
+        width: rem(24);
+      }
+
+      &--next {
+        scale: -1 1;
+      }
+      &:focus-visible {
+        outline: 2px solid #004097;
+        outline-offset: rem(3);
+      }
+    }
+
+    &-pagination {
+      width: fit-content;
+      align-items: center;
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      position: relative;
+      bottom: 0;
+    }
+  }
+  &__search {
+    margin-top: rem(25);
+    @include mq(sp) {
+      margin-top: rem(46);
+    }
+  }
+
+  .job-offer__slider-meta {
+    padding-right: 0;
+  }
+
+  &__job-offer {
+    margin-top: rem(80);
+    padding: 0;
+
+    @include mq(sp) {
+      margin-top: rem(40);
+    }
+
+    &-inner {
+      max-width: calc(1160px + rem(80));
+      margin-inline: auto;
+      padding-inline: rem(40);
+      flex-direction: column;
+      gap: rem(40);
+
+      @include mq(sp) {
+        max-width: 100%;
+        padding-inline: rem(16);
+        gap: rem(24);
+      }
+    }
+
+    &-side {
+      display: flex;
+      gap: rem(24);
+      justify-content: center;
+      width: fit-content;
+      flex-direction: row;
+      margin-inline: auto;
+
+      @include mq(sp) {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: rem(16);
+      }
+
+      .job-offer__side-item {
+        width: em(160, 16);
+        text-align: center;
+
+        @include mq(sp) {
+          width: 100%;
+        }
+      }
+    }
+
+    &-content {
+      max-width: 100%;
+
+      .job-offer__btn {
+        display: none;
+      }
+    }
+  }
+  &__buttons {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: rem(16);
+    align-items: center;
+    justify-content: center;
+    padding: rem(16) rem(40);
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 170, 231, 0.2) -9.59%,
+      rgba(0, 170, 231, 0.2) 4.58%,
+      rgba(0, 135, 205, 0.2) 39.24%,
+      rgba(0, 84, 166, 0.2) 96.35%,
+      rgba(0, 64, 151, 0.2) 124.41%,
+      rgba(0, 64, 151, 0.2) 130.73%
+    );
+    z-index: 10;
+
+    @include mq(sp) {
+      padding: rem(16) rem(20);
+      gap: rem(8);
+      flex-direction: column;
+    }
+  }
+  .archive-recruit__btn-icon {
+    width: max(rem(24), 16px);
+    height: auto;
+  }
+  &__btn {
+    &--keep,
+    &--search {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: lts-em(0.8, 16);
+      padding: rem(12) rem(24);
+      width: max(rem(220), 190px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: rem(8);
+    }
+    &--keep {
+      border: 1px solid $white;
+      color: $white;
+      img {
+        filter: brightness(0) invert(1);
+      }
+      &:hover {
+        background: $white;
+        color: $navy;
+        border-color: transparent;
+        border-image-slice: 1;
+        border-style: solid;
+        border-width: 1px;
+        img {
+          filter: brightness(1) invert(0);
+        }
+
+        &:before {
+          opacity: 0 !important;
+          visibility: hidden !important;
+        }
+      }
+    }
+    &--search {
+      background: $white;
+      color: $navy;
+      border-color: transparent;
+      border-image-slice: 1;
+      border-style: solid;
+      border-width: 1px;
+      &:hover {
+        color: $white;
+        img {
+          filter: brightness(0) invert(1);
+        }
+      }
+
+      &:before {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+    }
+  }
+
+  &__page-heading {
+    margin-block: rem(24) rem(16);
+    padding-inline: rem(80);
+    max-width: 1440px;
+    margin-inline: auto;
+
+    @include mq(sp) {
+      padding-inline: rem(20);
+    }
+  }
+
+  &__page-title {
+    font-size: rem(28);
+    font-weight: 700;
+    letter-spacing: lts-em(1.4, 28);
+    line-height: 1.4;
+
+    @include mq(sp) {
+      font-size: rem(22);
+    }
+  }
+}
+
+// バナー
+.archive-recruit__banner {
+  margin-top: rem(40);
+  @include mq(sp) {
+    margin-top: rem(24);
+  }
+
+  &-inner {
+    max-width: calc(1160px + rem(80));
+    margin-inline: auto;
+    padding-inline: rem(40);
+
+    @include mq(sp) {
+      padding-inline: rem(16);
+    }
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    box-shadow: 9.828px 19.655px 19.655px 0 rgba(0, 64, 151, 0.1);
+
+    @include mq(sp) {
+      box-shadow: 5px 10px 10px 0 rgba(0, 64, 151, 0.1);
+    }
+  }
+}
+
+.job-card {
+  margin-top: rem(80);
+  margin-bottom: rem(24);
+
+  @include mq(sp) {
+    margin-top: rem(40);
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(40);
+    max-width: calc(1160px + rem(80));
+    margin-inline: auto;
+    padding-inline: rem(40);
+
+    @include mq(sp) {
+      grid-template-columns: 1fr;
+      padding-inline: rem(16);
+    }
+  }
+
+  &__item {
+    width: 100%;
+    padding-bottom: rem(2);
+    position: relative;
+    box-shadow: 10px 20px 20px 0 rgba(0, 64, 151, 0.1);
+    display: grid;
+    place-items: center;
+
+    @include mq(sp) {
+      width: 100%;
+      box-shadow: 5px 10px 10px 0 rgba(0, 64, 151, 0.1);
+    }
+
+    &-inner {
+      padding: rem(16);
+      background: $white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-image {
+      position: relative;
+      aspect-ratio: 360 / 240;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &-body {
+      flex: 1;
+      width: calc(100% - rem(4));
+      margin-inline: auto;
+      background: $white;
+      margin-top: rem(-1);
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+      margin-top: rem(8);
+      > * + .job-card__item-info {
+        margin-top: rem(-4);
+      }
+    }
+
+    &-title {
+      color: #333;
+      font-family: $notosans;
+      font-size: max(rem(18), 16px);
+      font-weight: 700;
+      line-height: calc(26 / 18);
+      letter-spacing: 0.05em;
+      font-family: $notosans;
+
+      @include mq(sp) {
+        font-size: rem(16);
+        line-height: calc(19 / 16);
+      }
+    }
+
+    &-head {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: rem(16);
+      margin-bottom: rem(16);
+    }
+
+    &-favorite-btn {
+      align-items: center;
+      background: transparent;
+      border: none;
+      color: #004097;
+      cursor: pointer;
+      display: inline-flex;
+      flex: 0 0 auto;
+      font-family: $notosans;
+      font-size: max(rem(14), 12px);
+      font-weight: 500;
+      gap: rem(6);
+      line-height: calc(20 / 14);
+      padding: 0;
+      transition: opacity 0.25s ease;
+      padding: rem(4) rem(8);
+      border-radius: 0.5rem;
+      background: $white;
+      box-shadow: 0 1.379px 8.276px 0 rgba(3, 26, 35, 0.2);
+      width: em(122, 14);
+      align-self: flex-end;
+
+      &:hover {
+        opacity: 0.75;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #004097;
+        outline-offset: rem(4);
+      }
+
+      &-img {
+        aspect-ratio: 22 / 20;
+        background-image: url("../images/common/icon-star-white.webp");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        display: block;
+        flex: 0 0 auto;
+        height: rem(20);
+        width: rem(22);
+      }
+
+      &.is-favorited {
+        .job-card__item-favorite-btn-text {
+          color: #004097;
+          font-weight: 700;
+        }
+
+        .job-card__item-favorite-btn-img {
+          background-image: url("../images/common/icon-star.webp");
+        }
+      }
+    }
+
+    &-description {
+      color: #333;
+      font-family: $notosans;
+      font-size: max(rem(16), 14px);
+      font-weight: 400;
+      line-height: calc(23 / 16);
+      letter-spacing: 0.05em;
+
+      @include mq(sp) {
+        font-size: rem(14);
+        line-height: calc(17 / 14);
+      }
+    }
+
+    &-price {
+      font-size: max(rem(16), 14px);
+      font-weight: 700;
+      line-height: calc(32 / 16);
+      letter-spacing: 0.05em;
+      color: #595757;
+      font-family: $notosans;
+
+      @include mq(sp) {
+        font-size: rem(14);
+      }
+
+      span {
+        font-size: max(rem(32), 28px);
+        line-height: calc(46 / 32);
+        color: #595757;
+        font-family: $notosans;
+        letter-spacing: 0.05em;
+        margin-inline: rem(4);
+      }
+    }
+
+    &-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: rem(8);
+
+      p {
+        color: #004097;
+        font-family: $notosans;
+        font-size: max(rem(14), 12px);
+        font-weight: 500;
+        line-height: calc(20 / 14);
+        background: rgba(#00aae7, 0.2);
+        padding: rem(4) rem(12);
+        border-radius: rem(4);
+
+        @include mq(sp) {
+          font-size: rem(14);
+        }
+      }
+    }
+
+    &-meta {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+
+      &-item {
+        display: flex;
+        align-items: flex-start;
+        gap: rem(8);
+
+        &:has(br) {
+          align-items: flex-start;
+        }
+
+        &-label {
+          color: #333;
+          font-family: $notosans;
+          font-size: max(rem(14), 12px);
+          width: em(108, 14);
+          text-align: center;
+          padding-block: rem(2);
+          font-weight: 500;
+          line-height: calc(17 / 14);
+          border: 1px solid #004097;
+          border-radius: rem(999);
+          color: #004097;
+          flex-shrink: 0;
+        }
+
+        &-value {
+          color: #333;
+          font-family: $notosans;
+          font-size: max(rem(14), 12px);
+          font-weight: 400;
+          line-height: calc(17 / 14);
+          letter-spacing: 0.05em;
+        }
+      }
+    }
+
+    &-info {
+      display: flex;
+      align-content: center;
+      gap: rem(8);
+
+      &-icon {
+        width: rem(24);
+        height: rem(24);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+
+      &-text {
+        font-size: max(rem(16), 14px);
+        font-weight: 400;
+        line-height: calc(23 / 16);
+        letter-spacing: 0.05em;
+      }
+
+      &--location {
+        .job-card__item-info-icon {
+          background-image: url("../images/common/icon-location.webp");
+        }
+      }
+
+      &--role {
+        .job-card__item-info-icon {
+          background-image: url("../images/common/icon-role.webp");
+        }
+      }
+    }
+  }
+}
+
+.job-buttons {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: rem(8);
+  margin-top: auto;
+
+  .c-btn {
+    width: 100%;
+  }
+
+  .c-btn--inverse {
+    justify-content: center;
+  }
+}
+
+.dn {
+  display: none;
+}

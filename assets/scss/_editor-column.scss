@@ -1,0 +1,149 @@
+@use "editor-functions" as *;
+
+/**
+ * コラム詳細（single-column）ブロックエディタ用
+ * _single-column.scss の &__content-body 周りをベースに再現
+ */
+body.post-type-column .editor-styles-wrapper {
+  display: grid;
+  gap: editor-rem(24);
+
+  // 本文ラッパー（グループに class を付けた場合）
+  &.single-column__content-body,
+  .single-column__content-body {
+    display: grid;
+    gap: editor-rem(24);
+    outline: 1px dashed rgb(0 170 231 / 22%);
+    outline-offset: editor-rem(8);
+    padding: editor-rem(4);
+  }
+
+  p {
+    color: #3c3c41;
+    font-size: editor-rem(16);
+    font-weight: 400;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  h2:not(.single-recruit__h2-heading) {
+    align-items: center;
+    background: var(--gradred-l);
+    background-clip: text;
+    -webkit-background-clip: text;
+    border-bottom: 1px solid #00aae7;
+    color: transparent;
+    display: flex;
+    font-size: editor-rem(18);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+    padding: editor-rem(4) editor-rem(8) editor-rem(8);
+    width: 100%;
+  }
+
+  h3 {
+    color: #333;
+    font-size: editor-rem(18);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding-left: editor-rem(24);
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    color: #3c3c41;
+    font-size: editor-rem(16);
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  // カスタムボタンブロック
+  .single-column__editor-button,
+  .single-column__editor-button-block {
+    margin-inline: auto;
+    text-align: center;
+    width: fit-content;
+
+    .c-btn,
+    .wp-block-button__link {
+      display: inline-flex;
+      justify-content: center;
+      min-width: max(editor-rem(220), 220px);
+      padding: editor-rem(12) editor-rem(24);
+    }
+  }
+
+  // 目次（本文に手動で入れた場合）
+  .single-column__content-toc {
+    border: 1px solid #00aae7;
+    margin-block: editor-rem(24);
+    padding: editor-rem(16) editor-rem(40);
+
+    &-title {
+      color: var(--navy);
+      font-size: editor-rem(18);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 editor-rem(8);
+    }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  // YouTube 等（コラムは本文幅いっぱい想定）
+  .wp-block-embed {
+    margin-inline: auto;
+    max-width: editor-rem(480);
+    width: 100%;
+  }
+
+  .wp-block-embed__wrapper {
+    min-height: editor-rem(270);
+  }
+
+  .wp-block-embed iframe {
+    display: block;
+  }
+
+  .wp-block-image {
+    margin-inline: auto;
+    max-width: editor-rem(480);
+  }
+
+  .wp-block-image img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .wp-block-group__inner-container {
+    h2,
+    h3 {
+      margin: 0;
+    }
+  }
+
+  .liteblue-bg {
+    background: var(--liteblue);
+    border-radius: editor-rem(4);
+    padding: editor-rem(16);
+  }
+}

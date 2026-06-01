@@ -1,0 +1,73 @@
+@use "../../global" as *;
+
+.archive__pagenation {
+  margin-top: rem(40);
+  display: flex;
+  justify-content: center;
+  gap: rem(16);
+  @include mq(sp) {
+    margin-top: rem(24);
+  }
+  .pagination {
+    align-items: center;
+    display: flex;
+    gap: rem(24);
+    .is-disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  }
+  .pager {
+    font-size: max(rem(20), 13px);
+    font-weight: 700;
+    background: #333;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: 0.3s;
+    &:hover {
+      transition: 0.3s;
+    }
+    @include mq(sp) {
+      font-size: rem(20);
+    }
+  }
+  .pager.current,
+  .pager:hover {
+    background: linear-gradient(to right, #00aae7, #004097);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .pagenation-icon {
+    display: inline-block;
+    height: max(rem(24), 18px);
+    width: max(rem(24), 18px);
+    transition: 0.3s;
+    &:hover {
+      opacity: 0.7;
+    }
+    @include mq(sp) {
+      height: rem(24);
+      width: rem(24);
+    }
+  }
+  .pagenation-icon.first,
+  .pagenation-icon.prev {
+    transform: scaleX(-1);
+  }
+
+  .pagenation-icon.next {
+    margin-left: rem(16);
+    @include mq(sp) {
+      margin-left: rem(0);
+    }
+  }
+  .pagenation-icon.prev {
+    margin-right: rem(16);
+    @include mq(sp) {
+      margin-right: rem(0);
+    }
+  }
+}

@@ -1,0 +1,802 @@
+@use "../../../global/" as *;
+
+.single-recruit {
+  .breadnav {
+    padding-left: rem(80);
+    @include mq(sp) {
+      padding-inline: rem(16);
+    }
+  }
+  &__head {
+    margin-top: rem(24);
+    margin-inline: rem(24);
+    width: calc(100% - rem(48));
+    @include mq(sp) {
+      margin: 0;
+      width: 100%;
+    }
+    &-inner {
+      padding-top: rem(147);
+      padding-bottom: rem(40);
+      padding-inline: rem(56);
+      max-width: calc(1920px - rem(48));
+      margin-inline: auto;
+      display: flex;
+      gap: rem(40);
+      @include mq(sp) {
+        padding-top: rem(87);
+        padding-inline: rem(16);
+        padding-bottom: rem(24);
+        gap: rem(16);
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    &-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: rem(16);
+      padding: rem(60) rem(40) rem(40) rem(80);
+      @include mq(sp) {
+        gap: rem(8);
+        padding: rem(16);
+      }
+    }
+    &-title {
+      font-size: max(rem(24), 18px);
+      color: $white;
+      font-weight: 700;
+      line-height: 175%;
+      @include mq(sp) {
+        font-size: rem(18);
+      }
+    }
+    &-meta {
+      display: flex;
+      gap: rem(24);
+      @include mq(sp) {
+        gap: rem(16);
+      }
+      &-item {
+        display: flex;
+        align-items: center;
+      }
+      &-icon {
+        width: 14px;
+        margin-right: 4px;
+        @include mq(sp) {
+          width: rem(12);
+          margin-right: rem(4);
+        }
+      }
+      &-label,
+      &-value {
+        color: $white;
+        font-size: 12px;
+        @include mq(sp) {
+          font-size: rem(10);
+        }
+      }
+    }
+    &-thumbnail {
+      width: rem(360);
+      flex-shrink: 0;
+      img {
+        aspect-ratio: 360 / 240;
+      }
+      @include mq(sp) {
+        padding-inline: rem(16);
+        width: 100%;
+        img {
+          aspect-ratio: 311/206;
+        }
+      }
+    }
+  }
+  &__sidebar {
+    &-sticky {
+      display: flex;
+      flex-direction: column;
+      gap: rem(24);
+      @include mq(sp) {
+        gap: rem(16);
+      }
+    }
+    &-panel {
+      @include mq(sp) {
+        padding: rem(24);
+      }
+      &:has(.single-recruit__buttons) {
+        @include mq(sp) {
+          padding: rem(16) rem(24);
+        }
+      }
+
+      .single-recruit__buttons {
+        display: flex;
+        flex-direction: column;
+        gap: rem(16);
+        align-items: center;
+        .archive-recruit__btn-icon {
+          width: max(rem(24), 16px);
+          height: auto;
+        }
+        @include mq(sp) {
+          gap: rem(8);
+        }
+      }
+    }
+    .single-recruit__related-link {
+      @include mq(sp) {
+        padding-block: rem(8);
+      }
+      &:hover {
+        .single-recruit__related-title {
+          color: $navy;
+        }
+      }
+    }
+  }
+  &__widget {
+    &-title {
+      color: $text;
+      font-size: max(rem(18), 16px);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: rem(16);
+      @include mq(sp) {
+        font-size: rem(16);
+        margin-bottom: rem(8);
+      }
+    }
+    &--company {
+      .recruit__related-item {
+        display: flex;
+        flex-direction: column;
+        gap: rem(4);
+      }
+    }
+  }
+  .jobs-keep-btn.single-recruit__btn--keep {
+    cursor: pointer;
+    font-family: inherit;
+
+    &.c-btn.is-favorited {
+      background: $white;
+      border-color: transparent;
+      border-image-slice: 1;
+      border-style: solid;
+      border-width: 1px;
+      color: $navy;
+
+      img {
+        filter: brightness(1) invert(0);
+      }
+    }
+
+    &:not(.c-btn).is-favorited {
+      font-weight: 700;
+    }
+  }
+
+  &__buttons {
+    &-phone {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+      &-text {
+        font-size: max(rem(12), 10px);
+        color: $text;
+        font-weight: 400;
+        text-align: center;
+      }
+    }
+    a,
+    .jobs-keep-btn.c-btn {
+      min-height: max(rem(53), 40px);
+      max-height: 53px;
+    }
+    &--column {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+      align-items: center;
+      justify-content: center;
+    }
+    .single-recruit__btn--consult {
+      .single-recruit__buttons-text {
+        color: $navy;
+      }
+    }
+    .single-recruit__btn--consult,
+    .single-recruit__btn--contact {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          .single-recruit__buttons-icon {
+            transform: translateX(3px);
+            transition: 0.3s;
+          }
+        }
+      }
+    }
+    .single-recruit__btn--contact {
+      width: max(rem(220), 190px);
+      padding: rem(12) rem(24);
+      .single-recruit__buttons-text {
+        font-size: 16px;
+      }
+      /*  .single-recruit__buttons-icon {
+        width: max(rem(32), 24px);
+      } */
+    }
+  }
+  &__floating {
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 170, 231, 0.2) -9.59%,
+      rgba(0, 170, 231, 0.2) 4.58%,
+      rgba(0, 135, 205, 0.2) 39.24%,
+      rgba(0, 84, 166, 0.2) 96.35%,
+      rgba(0, 64, 151, 0.2) 124.41%,
+      rgba(0, 64, 151, 0.2) 130.73%
+    );
+    padding: rem(16);
+    @include mq(sp) {
+      padding: rem(8) rem(12);
+    }
+    .single-recruit__buttons {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: rem(24);
+      @include mq(sp) {
+        gap: rem(8);
+      }
+      a {
+        min-height: max(rem(53), 40px);
+        @include mq(sp) {
+          min-height: rem(56);
+        }
+      }
+      .archive-recruit__btn-icon {
+        width: max(rem(24), 16px);
+        height: auto;
+      }
+
+      .single-recruit__btn--keep {
+        @include mq(sp) {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          gap: rem(4);
+          font-size: rem(10);
+          font-weight: 700;
+          color: $navy;
+          letter-spacing: lts-em(0.5, 10);
+          border: none;
+          background: transparent;
+          .single-recruit__buttons-icon {
+            background: $white;
+            border-radius: 50%;
+            padding: rem(4) rem(5);
+            img {
+              width: rem(13);
+            }
+          }
+        }
+      }
+    }
+    .single-recruit__btn--consult {
+      .single-recruit__buttons-icon {
+        @include mq(sp) {
+          display: none;
+        }
+      }
+      .single-recruit__buttons-text {
+        @include mq(sp) {
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+      }
+    }
+    .single-recruit__btn--contact,
+    .single-recruit__btn--consult {
+      @include mq(sp) {
+        width: rem(151);
+        justify-content: center;
+      }
+    }
+    .c-buttons-text-asirai {
+      @include mq(sp) {
+        display: none;
+      }
+    }
+  }
+  &__content {
+    display: grid;
+    gap: rem(40);
+    @include mq(sp) {
+      gap: rem(16);
+    }
+    &-head {
+      border-color: transparent;
+      border-image-slice: 1;
+      border-style: solid;
+      border-width: 1px;
+      padding: rem(24) rem(40);
+      @include mq(sp) {
+        padding: rem(16);
+      }
+      &-label {
+        font-size: max(rem(16), 14px);
+        color: $navy;
+        font-weight: 700;
+        line-height: 150%;
+        @include mq(sp) {
+        }
+      }
+      &-value-wrap {
+        display: flex;
+        align-items: center;
+        gap: rem(50);
+        @include mq(sp) {
+          gap: rem(8);
+        }
+      }
+      &-value {
+        font-size: max(rem(24), 20px);
+        color: $text;
+        font-weight: 700;
+        line-height: 175%;
+        @include mq(sp) {
+          font-size: rem(20);
+          letter-spacing: lts-em(1, 20);
+        }
+      }
+      &-sub-value {
+        font-size: rem(14);
+        line-height: 175%;
+        color: $text;
+        @include mq(sp) {
+          line-height: 150%;
+          font-weight: 500;
+        }
+      }
+      &-body {
+        margin-top: rem(16);
+        display: flex;
+        flex-wrap: wrap;
+        gap: rem(16);
+        @include mq(sp) {
+          gap: rem(8);
+          margin-top: rem(8);
+        }
+      }
+      &-item {
+        width: calc(100% / 2 - rem(16) * 1 / 2);
+        display: flex;
+        align-items: center;
+        gap: rem(8);
+        @include mq(sp) {
+          width: 100%;
+        }
+      }
+      &-tag {
+        font-size: max(rem(14), 12px);
+        line-height: normal;
+        padding: rem(2) rem(12);
+        width: max(rem(110), 90px);
+        min-width: fit-content;
+        text-align: center;
+        border-radius: rem(28);
+        border: 1px solid $navy;
+        color: $navy;
+        @include mq(sp) {
+          width: rem(90);
+          font-size: rem(12);
+          padding: rem(2) rem(8);
+        }
+      }
+      &-name {
+        font-size: max(rem(16), 14px);
+        color: $text;
+        font-weight: 500;
+        letter-spacing: lts-em(0.8, 16);
+        @include mq(sp) {
+          font-size: rem(14);
+        }
+      }
+    }
+    &-body {
+      display: flex;
+      flex-direction: column;
+      gap: rem(40);
+
+      @include mq(sp) {
+        gap: rem(16);
+      }
+      /* ブロックエディタ本文のみ（span は h2 グラデーション等と競合するため除外） */
+      :where(p, li, a):not([class*="single-recruit__"]) {
+        font-size: max(rem(16), 13px);
+        font-weight: 400;
+        line-height: 175%;
+        text-wrap: pretty;
+        color: $text;
+        @include mq(sp) {
+          font-size: rem(14);
+          line-height: 150%;
+        }
+      }
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+      ul:not([class*="single-recruit__"]) {
+        padding-left: 2em;
+        li {
+          list-style: disc;
+          list-style-position: outside;
+          text-indent: hanging;
+        }
+      }
+    }
+    &-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: rem(24);
+      > .single-recruit__h2-heading {
+        margin-bottom: 0;
+      }
+    }
+    &-cards {
+      display: flex;
+      gap: rem(24);
+      @include mq(sp) {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        padding-inline: rem(16);
+      }
+    }
+    &-card {
+      width: calc(100% / 4 - rem(24) * 3 / 4);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+      border-color: transparent;
+      border-image-slice: 1;
+      border-style: solid;
+      border-width: 1px;
+      padding: rem(16);
+      position: relative;
+      @include mq(sp) {
+        width: 100%;
+      }
+      &:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: rem(-24);
+        width: rem(24);
+        aspect-ratio: 25/15;
+        height: auto;
+        background: url(../images/recruit/single-recruit-flow-arrow.webp)
+          no-repeat center center / contain;
+        @include mq(sp) {
+          top: rem(-20);
+          left: 47%;
+          transform: translateX(0%) translateY(0%);
+          rotate: 90deg;
+        }
+      }
+
+      @include mq(sp) {
+        gap: rem(4);
+      }
+
+      &-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: rem(16);
+        @include mq(sp) {
+          flex-direction: row;
+          justify-content: center;
+        }
+      }
+      &-number {
+        font-size: max(rem(20), 16px);
+        font-weight: 700;
+        line-height: 175%;
+        color: $white;
+        background: $navy;
+        border-radius: rem(40);
+        width: rem(40);
+        height: rem(40);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-inline: rem(8);
+      }
+      &-title {
+        font-size: max(rem(18), 14px);
+        color: $navy;
+        font-weight: 700;
+        line-height: 150%;
+      }
+      &-description {
+        font-size: max(rem(14), 12px);
+        line-height: 175%;
+      }
+      &-btn {
+        margin-inline: auto;
+        @media (min-width: 1390px) {
+          margin-left: rem(-8);
+        }
+        bottom: rem(24);
+        width: max(rem(156), 120px);
+        display: flex;
+        align-items: center;
+        gap: rem(4);
+        justify-content: center;
+        padding: rem(4) rem(13);
+        border-radius: rem(16);
+        text-align: center;
+        font-size: max(rem(14), 10px);
+        font-weight: 700;
+        color: $white;
+        box-shadow: 4px 4px 10px 0 rgba(0, 64, 151, 0.3);
+        @media (768px < width < 900px) {
+          width: max(rem(156), 90px);
+        }
+        .tab-br {
+          display: none;
+          @media (768px < width < 900px) {
+            display: block;
+          }
+        }
+      }
+      &-btn-icon {
+        width: rem(24);
+        aspect-ratio: 1 / 1;
+        height: auto;
+      }
+    }
+    &-after-flow {
+      &-list {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        gap: rem(24);
+        @include mq(sp) {
+          padding-top: rem(16);
+          gap: rem(8);
+          flex-direction: column;
+          padding-bottom: rem(51);
+        }
+        &::after {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          top: 50%;
+          transform: translateY(-50%);
+          left: 0;
+          width: 100%;
+          aspect-ratio: 760/78;
+          height: auto;
+          background: url(../images/recruit/single-recruit-arrow.webp) no-repeat
+            center center / contain;
+          @include mq(sp) {
+            background: url(../images/recruit/single-recruit-arrow-sp.webp)
+              no-repeat center center / contain;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(0%);
+            width: rem(51);
+            aspect-ratio: 51/427;
+          }
+        }
+      }
+      &-item {
+        padding: rem(16);
+        width: rem(58);
+        height: rem(230);
+        display: grid;
+        place-items: center;
+        border-color: transparent;
+        border-image-slice: 1;
+        border-style: solid;
+        border-width: 1px;
+        @include mq(sp) {
+          width: rem(240);
+          height: rem(39);
+          padding: rem(8) rem(16);
+          margin-inline: auto;
+        }
+        &:first-child {
+          background: #00aae7;
+        }
+        &:nth-child(2) {
+          background: #009cdd;
+        }
+        &:nth-child(3) {
+          background: #008fd3;
+        }
+        &:nth-child(4) {
+          background: #0082c9;
+        }
+        &:nth-child(5) {
+          background: #0077c1;
+        }
+        &:nth-child(6) {
+          background: #006bb8;
+        }
+        &:nth-child(7) {
+          background: #005eae;
+        }
+        &:nth-child(8) {
+          background: #0153a6;
+        }
+      }
+      &-title {
+        font-weight: 700;
+        color: $white;
+        font-size: max(rem(20), 16px);
+        line-height: 120%;
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        letter-spacing: 0.08em;
+        @include mq(sp) {
+          line-height: normal;
+          letter-spacing: normal;
+          font-size: rem(16);
+          writing-mode: horizontal-tb;
+          text-orientation: normal;
+        }
+      }
+    }
+  }
+  &__cta {
+    padding: rem(24);
+    background-image: url(../images/recruit/cta-bg.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    @include mq(sp) {
+      padding: rem(16);
+      background-image: url(../images/recruit/cta-bg-sp.webp);
+    }
+
+    &-inner {
+      background: $white;
+      width: 100%;
+      padding: rem(24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: rem(14);
+
+      @include mq(sp) {
+        gap: rem(24);
+      }
+    }
+    &-text {
+      font-size: max(rem(18), 15px);
+    }
+
+    &-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: rem(24);
+      @include mq(sp) {
+        flex-direction: column;
+        gap: rem(16);
+      }
+      &-text {
+        color: $text;
+      }
+    }
+  }
+}
+
+.related-card {
+  padding-inline: rem(80);
+  max-width: 1440px;
+  margin-inline: auto;
+  margin-bottom: rem(80);
+
+  @include mq(sp) {
+    padding-inline: rem(16);
+    margin-bottom: rem(40);
+  }
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    align-items: center;
+
+    @include mq(sp) {
+      gap: rem(24);
+    }
+  }
+  &__title {
+    font-size: 24px;
+    text-align: center;
+    font-weight: 700;
+    width: fit-content;
+    margin-inline: auto;
+    letter-spacing: lts-em(1.2, 24);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  &__btn {
+    padding: rem(12) rem(24);
+    justify-content: center;
+  }
+
+  &__list {
+    align-self: stretch;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: rem(24);
+
+    @media screen and (max-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(sp) {
+      grid-template-columns: repeat(1, 1fr);
+      gap: rem(8);
+    }
+
+    .job-offer__slider-item {
+      margin: 0;
+      width: 100%;
+
+      &:not(:first-child) {
+        @include mq(sp) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+.recruit__related {
+  &-list {
+    position: relative;
+    padding-top: rem(16);
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+    }
+  }
+  &-item {
+    font-size: max(rem(14), 12px);
+  }
+  &-label {
+    color: $navy;
+    font-weight: 700;
+  }
+  &-value {
+    color: $text;
+    font-weight: 400;
+  }
+}

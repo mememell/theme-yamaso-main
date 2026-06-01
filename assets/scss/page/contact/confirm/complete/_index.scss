@@ -1,0 +1,130 @@
+@use "../../../../global/" as *;
+
+.page-contact-complete,
+.page-thanks {
+  .thanks {
+    &__inner {
+      padding-block: rem(40) rem(80);
+      padding-inline: rem(80);
+      @include mq(sp) {
+        padding: rem(24) rem(32) rem(40);
+      }
+    }
+    &__title-group {
+      display: flex;
+      justify-content: center;
+      gap: rem(16);
+      align-items: flex-end;
+      @include mq(sp) {
+        gap: rem(8);
+      }
+    }
+    &__title {
+      font-size: rem(80);
+      font-weight: 300;
+      font-family: $alegreya-sans;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        font-size: rem(48);
+      }
+    }
+    &__subtitle {
+      padding-block: rem(20);
+      font-size: max(rem(20), 16px);
+      font-weight: 500;
+      letter-spacing: lts-em(1, 20);
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        padding-block: rem(10);
+        font-size: rem(16);
+      }
+    }
+    &__content {
+      margin-top: rem(24);
+      max-width: 1120px;
+      padding-block: rem(40);
+      padding-inline: rem(80);
+      margin-inline: auto;
+      @include mq(sp) {
+        margin-top: rem(8);
+        max-width: 100%;
+        padding: rem(40) rem(16);
+      }
+    }
+    &__content-title {
+      font-size: max(rem(24), 18px);
+      font-weight: 700;
+      line-height: 150%;
+      color: $navy;
+      text-align: center;
+      @include mq(sp) {
+        font-size: rem(16);
+        letter-spacing: lts-em(0.8, 16);
+        white-space: nowrap;
+      }
+    }
+    &__text {
+      margin-top: rem(24);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 175%;
+      letter-spacing: lts-em(0.8, 16);
+      color: $text;
+      text-align: center;
+      @include mq(sp) {
+        font-size: rem(14);
+        text-align: left;
+        letter-spacing: lts-em(0.7, 16);
+      }
+    }
+    &__button {
+      margin-top: rem(40);
+      width: 220px;
+      margin-inline: auto;
+      padding: rem(12) rem(24);
+
+      @include mq(sp) {
+        margin-top: rem(24);
+        width: rem(220);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          .thanks__link {
+            color: $navy;
+          }
+        }
+      }
+    }
+    &__link {
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: $white;
+      letter-spacing: lts-em(0.8, 16);
+    }
+  }
+}

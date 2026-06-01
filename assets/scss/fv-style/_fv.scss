@@ -1,0 +1,61 @@
+@use "../global/" as *;
+
+.fv {
+  background: #F5F5F5;
+  &__inner {
+    position: relative;
+  }
+  &__title {
+    position: absolute;
+    bottom: rem(40);
+    left: rem(80);
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+    @include mq(sp) {
+      gap: rem(16);
+      left: rem(24);
+      bottom: 0;
+    }
+    h1 {
+      color: $white;
+      font-size: max(rem(72), 40px);
+      font-weight: 400;
+      line-height: 150%;
+      letter-spacing: lts-em(3.6, 72);
+      em {
+        color: $main;
+        font-weight: 700;
+      }
+      @include mq(sp) {
+        font-size: rem(46);
+        line-height: 120%;
+        letter-spacing: lts-em(2.3, 46);
+        em {
+          font-size: rem(46);
+        }
+      }
+    }
+    p {
+      color: $white;
+      font-size: max(rem(20), 16px);
+      font-weight: 500;
+      letter-spacing: lts-em(1, 20);
+      line-height: 180%;
+      @include mq(sp) {
+        font-size: rem(16);
+        line-height: 150%;
+        letter-spacing: lts-em(0.8, 16);
+      }
+    }
+  }
+  &__image {
+    img {
+      aspect-ratio: 1440/853;
+      @include mq(sp) {
+        aspect-ratio: 375/717;
+      }
+    }
+  }
+}

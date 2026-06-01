@@ -1,0 +1,18 @@
+@use "../../global/" as *;
+
+/* 共通テキスト */
+:where(.c-text) {
+  font-size: max(rem(16), 12px);
+  font-weight: 400;
+  line-height: 160%;
+  @include mq(sp) {
+    font-size: rem(14);
+  }
+}
+
+.liteblue-bg {
+  padding: rem(16);
+  @include mq(sp) {
+    padding: rem(8);
+  }
+}

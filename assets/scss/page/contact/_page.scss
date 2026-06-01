@@ -1,0 +1,398 @@
+@use "../../global/" as *;
+.page-contact {
+  .contact {
+    &__inner {
+      padding-block: rem(40) rem(80);
+      padding-inline: rem(80);
+      @include mq(sp) {
+        padding: rem(24) rem(32) rem(40);
+      }
+    }
+    &__title-group {
+      display: flex;
+      justify-content: center;
+      gap: rem(16);
+      align-items: flex-end;
+      @include mq(sp) {
+        gap: rem(8);
+      }
+    }
+    &__title {
+      font-size: rem(80);
+      font-weight: 300;
+      font-family: $alegreya-sans;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        font-size: rem(48);
+      }
+    }
+    &__subtitle {
+      padding-block: rem(20);
+      font-size: max(rem(20), 16px);
+      font-weight: 500;
+      letter-spacing: lts-em(1, 20);
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        padding-block: rem(10);
+        font-size: rem(16);
+      }
+    }
+    &__text {
+      margin-top: rem(24);
+      font-size: max(rem(16), 14px);
+      font-weight: 400;
+      line-height: 175%;
+      letter-spacing: lts-em(0.8, 16);
+      color: $text;
+      text-align: center;
+      @include mq(sp) {
+        font-size: rem(14);
+        text-align: left;
+        margin-top: rem(8);
+      }
+    }
+  }
+  .form {
+    margin-top: rem(40);
+    max-width: 1120px;
+    margin-inline: auto;
+    @include mq(sp) {
+      max-width: 100%;
+      margin-top: rem(20);
+    }
+    &__inner {
+      padding-block: rem(40);
+      padding-inline: rem(80);
+      @include mq(sp) {
+        max-width: 100%;
+        padding: rem(24) rem(16);
+      }
+    }
+    &__item {
+      max-width: 798px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: max(rem(134), 120px) 1fr;
+      align-items: center;
+      gap: rem(24);
+      @include mq(sp) {
+        grid-template-columns: 1fr;
+        gap: rem(8);
+      }
+      + .form__item {
+        margin-top: rem(16);
+      }
+      &.form__item-textarea {
+        align-items: flex-start;
+        .form__item-label {
+          align-items: flex-start;
+        }
+      }
+      &.form__item-checkbox {
+        min-height: rem(39);
+        .wpcf7-list-item {
+          label {
+            padding: rem(8);
+            @include mq(sp) {
+              padding: rem(4);
+            }
+          }
+        }
+      }
+      &.form__item-policy {
+        grid-template-columns: 1fr;
+        width: fit-content;
+        margin-inline: auto;
+        gap: rem(32);
+        margin-top: rem(40);
+        @include mq(sp) {
+          gap: rem(16);
+          margin-top: rem(20);
+        }
+      }
+      &-label {
+        font-size: max(rem(16), 14px);
+        line-height: calc(23 / 16);
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        color: $text;
+        display: flex;
+        justify-content: flex-end;
+        white-space: nowrap;
+        .required {
+          color: #ff0000;
+        }
+        @include mq(sp) {
+          justify-content: flex-start;
+        }
+      }
+      &-input {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        .wpcf7-form-control-wrap {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          position: relative;
+          &:has(.wpcf7-not-valid),
+          &.is-invalid-job-type {
+            padding-bottom: rem(10);
+          }
+          .wpcf7-not-valid-tip,
+          .form__item-error {
+            font-size: max(rem(12), 10px);
+            line-height: calc(18 / 12);
+            letter-spacing: 0;
+            font-weight: 400;
+            color: red;
+            position: absolute;
+            top: calc(100% - rem(10));
+            left: 0;
+            @include mq(sp) {
+              top: calc(100% - rem(6));
+            }
+          }
+        }
+        /* 採用区分ラジオのカスタムスタイル */
+        .wpcf7-checkbox {
+          display: flex;
+          flex-wrap: wrap;
+          gap: rem(16);
+          width: 100%;
+          @include mq(sp) {
+            gap: rem(8);
+          }
+        }
+        select,
+        ::picker(select) {
+          appearance: base-select;
+          -webkit-appearance: none !important;
+          -moz-appearance: none !important;
+          appearance: none !important;
+          &::-ms-expand {
+            display: none !important;
+          }
+        }
+        ::picker(select) {
+          border: none;
+          width: rem(260);
+          background: transparent;
+        }
+        option {
+          padding: rem(11) rem(12);
+          background: #fff;
+          transition: 0.3s;
+          @media (hover: hover) and (pointer: fine) {
+            &:hover {
+              background: #838383;
+              color: #fff;
+              cursor: pointer;
+            }
+          }
+          &::checkmark {
+            display: none;
+          }
+        }
+        .wpcf7-select {
+          font-size: max(rem(18), 16px);
+          line-height: calc(26 / 18);
+          width: 100%;
+          background: $white;
+          align-items: center;
+          border: 1px solid #dddddd;
+          border-radius: 0;
+          // appearance: none;
+          padding-inline: rem(14);
+          @include mq(sp) {
+            font-size: max(rem(16), 16px);
+            height: em(40, 16);
+            padding-inline: rem(14) rem(20);
+          }
+          &::picker-icon {
+            display: none;
+          }
+          option {
+            &[value=""] {
+              display: none;
+            }
+            &[value="なし"] {
+              display: none;
+            }
+          }
+        }
+        .wpcf7-form-control-wrap:has(.wpcf7-select) {
+          display: block;
+          position: relative;
+          &::after {
+            font-size: max(rem(18), 16px);
+            content: "";
+            position: absolute;
+            width: em(12, 18);
+            height: em(10, 18);
+            background: #d9d9d9;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            top: em(20, 18);
+            right: em(12, 18);
+            pointer-events: none;
+            @include mq(sp) {
+              top: 50%;
+              transform: translateY(-50%);
+              font-size: rem(16);
+            }
+          }
+        }
+        .wpcf7-list-item {
+          position: relative;
+          margin: 0;
+          input[name*="acceptance"] {
+            display: none;
+          }
+          label {
+            display: inline-flex;
+            align-items: center;
+            gap: rem(8);
+            cursor: pointer;
+            font-size: max(rem(16), 14px);
+            line-height: calc(19 / 16);
+            letter-spacing: 0.05em;
+            font-weight: 400;
+            color: $text;
+            @include mq(sp) {
+              font-size: 16px;
+              gap: rem(8);
+            }
+            a {
+              color: #004097;
+              text-decoration: underline;
+              text-underline-offset: rem(2);
+              text-decoration-thickness: rem(1);
+            }
+          }
+          input {
+            width: em(20, 18);
+            height: em(20, 18);
+          }
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="file"],
+        select,
+        textarea {
+          width: 100%;
+          height: em(48, 16);
+          border: none;
+          padding-block: rem(12);
+          padding-inline: rem(14);
+          font-size: max(rem(16), 16px);
+          line-height: calc(23 / 16);
+          letter-spacing: 0.05em;
+          font-weight: 400;
+          background: $white;
+          color: $text;
+          border: 1px solid #d4d4d4;
+          border-radius: rem(8);
+          @include mq(sp) {
+            font-size: max(rem(16), 16px);
+            height: rem(40);
+            padding-block: rem(5);
+            padding-inline: rem(12);
+          }
+          &:placeholder {
+            font-size: max(rem(16), 14px);
+            line-height: calc(23 / 16);
+            letter-spacing: 0.05em;
+            font-weight: 400;
+            color: #979797;
+            @include mq(sp) {
+              font-size: 16px;
+            }
+          }
+        }
+        textarea {
+          height: em(240, 16);
+          appearance: none;
+          resize: none;
+          @include mq(sp) {
+            height: rem(136);
+          }
+        }
+        &-text {
+          font-size: max(rem(16), 14px);
+          line-height: calc(23 / 16);
+          letter-spacing: 0.05em;
+          font-weight: 400;
+          color: $text;
+          flex-shrink: 0;
+          margin-left: rem(23);
+          margin-right: rem(55);
+          @include mq(sp) {
+            font-size: 16px;
+            margin-left: rem(16);
+            margin-right: rem(0);
+          }
+        }
+      }
+    }
+    &__submit {
+      margin-top: rem(40);
+      @include mq(sp) {
+        margin-top: rem(20);
+      }
+      &-btn {
+        margin-inline: auto;
+        position: relative;
+        justify-content: flex-end;
+        input {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          padding: rem(6) rem(24);
+          border: none;
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          -ms-appearance: none;
+          -o-appearance: none;
+          appearance: none;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          cursor: pointer;
+          text-align: left;
+        }
+      }
+    }
+  }
+  .wpcf7-response-output {
+    display: none;
+  }
+}

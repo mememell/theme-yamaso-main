@@ -1,0 +1,308 @@
+@use "editor-functions" as *;
+@use "editor-column";
+
+/**
+ * ブロックエディタ用
+ * - 求人詳細: パターン／追加CSSクラス
+ * - コラム詳細: _editor-column.scss（post-type-column）
+ */.editor-styles-wrapper {
+  // エディタ iframe 用（テーマの :root が効かない場合のフォールバック）
+  --white: #ffffff;
+  --text: #595757;
+  --navy: #004097;
+  --liteblue: #f0fafe;
+  --light-gray: #d4d4d4;
+  --gradred-l: linear-gradient(
+    90deg,
+    #00aae7 -9.59%,
+    #00aae7 4.58%,
+    #0087cd 39.24%,
+    #0054a6 96.35%,
+    #004097 124.41%,
+    #004097 130.73%
+  );
+
+  // セクション単位で編集範囲が分かるよう薄い枠
+  .single-recruit__content-wrap {
+    outline: 1px dashed rgb(0 64 151 / 18%);
+    outline-offset: editor-rem(8);
+    padding: editor-rem(4);
+    border-radius: editor-rem(4);
+  }
+
+  // グループ inner：フロントと同様に flex + gap
+  .single-recruit__content-wrap > .wp-block-group__inner-container {
+    display: flex;
+    flex-direction: column;
+    gap: editor-rem(24);
+  }
+
+  .single-recruit__content-box > .wp-block-group__inner-container,
+  .liteblue-bg > .wp-block-group__inner-container {
+    display: flex;
+    flex-direction: column;
+    gap: editor-rem(8);
+  }
+
+  .liteblue-bg {
+    background: var(--liteblue);
+    padding: editor-rem(16);
+    border-radius: editor-rem(4);
+  }
+
+  // 見出し
+  .single-recruit__h2-heading {
+    position: relative;
+    padding: editor-rem(4) editor-rem(8);
+    margin-bottom: editor-rem(24);
+
+    span {
+      font-size: max(editor-rem(18), 16px);
+      font-weight: 700;
+      line-height: 150%;
+      display: inline;
+      background: var(--gradred-l);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    &::after {
+      background: var(--gradred-l);
+      bottom: 0;
+      content: "";
+      height: 1px;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      z-index: -1;
+    }
+  }
+
+  .single-recruit__h3-heading {
+    color: var(--navy);
+    font-size: max(editor-rem(16), 14px);
+    font-weight: 700;
+    line-height: 150%;
+    margin-bottom: editor-rem(8);
+  }
+
+  .wp-block-group__inner-container {
+    h2,
+    h3 {
+      margin: 0;
+    }
+  }
+
+  // 定義リスト風
+  .single-recruit__content-dl {
+    display: flex;
+    flex-direction: column;
+
+    .dl-item {
+      align-items: stretch;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      gap: 0;
+      width: 100%;
+
+      &:first-child {
+        border-top: 1px solid var(--light-gray);
+      }
+    }
+
+    .dl-title-box {
+      background: var(--liteblue);
+      flex-shrink: 0;
+      min-width: editor-rem(120);
+      padding: editor-rem(16) editor-rem(24);
+      width: editor-rem(160);
+
+      p {
+        font-weight: 700;
+        margin: 0;
+      }
+    }
+
+    .dl-content-box > div {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: editor-rem(4);
+      padding: editor-rem(16) editor-rem(40);
+    }
+
+    .dl-content-box-title {
+      font-size: max(editor-rem(16), 14px);
+      font-weight: 700;
+    }
+  }
+
+  .dl-content-box-title-em span,
+  .fz-em {
+    color: var(--navy);
+    font-size: max(editor-rem(24), 20px);
+    font-weight: 700;
+  }
+
+  // 動画
+  .single-recruit__movie > .wp-block-group__inner-container,
+  .single-recruit__movie > div {
+    display: flex;
+    flex-direction: column;
+    gap: editor-rem(24);
+  }
+
+  .single-recruit__movie-box {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: editor-rem(24);
+
+    .wp-block-embed {
+      flex: 0 0 editor-rem(240);
+      max-width: 100%;
+      min-width: editor-rem(240);
+      width: editor-rem(240);
+    }
+
+    .wp-block-embed__wrapper {
+      min-height: editor-rem(180);
+    }
+
+    .wp-block-embed iframe {
+      display: block;
+    }
+  }
+
+  // コメント
+  .single-recruit__comment-box {
+    align-items: stretch;
+    display: flex;
+    gap: editor-rem(24);
+    padding: editor-rem(24) editor-rem(40);
+
+    p:not(.single-recruit__comment-text) {
+      font-size: max(editor-rem(14), 12px);
+      margin: 0;
+    }
+  }
+
+  .single-recruit__comment-text {
+    color: var(--navy);
+    font-size: editor-rem(12);
+    font-weight: 400;
+    line-height: 150%;
+    margin: 0;
+  }
+
+  .single-recruit__comment-img {
+    border-radius: 50%;
+    flex-shrink: 0;
+    height: editor-rem(64);
+    overflow: hidden;
+    width: editor-rem(64);
+
+    img {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  .single-recruit__comment-title {
+    color: var(--text);
+    font-size: max(editor-rem(16), 14px);
+    font-weight: 700;
+    line-height: 150%;
+  }
+
+  // 雰囲気・ギャラリー
+  .single-recruit__ambiance-wrap > .wp-block-group__inner-container {
+    display: flex;
+    flex-direction: column;
+    gap: editor-rem(24);
+  }
+
+  .single-recruit__ambiance-box {
+    border: 1px solid #0087cd;
+    padding: editor-rem(16);
+
+    h3 {
+      font-size: max(editor-rem(16), 14px);
+      line-height: 150%;
+      margin-top: editor-rem(16);
+    }
+
+    p {
+      font-size: max(editor-rem(14), 12px);
+      line-height: 175%;
+      margin-top: editor-rem(8);
+    }
+
+    img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+    }
+  }
+
+  // 応募フローカード（パターンで使う場合）
+  .single-recruit__content-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: editor-rem(24);
+  }
+
+  .single-recruit__content-card {
+    border: 1px solid #0087cd;
+    display: flex;
+    flex: 1 1 editor-rem(160);
+    flex-direction: column;
+    gap: editor-rem(8);
+    min-width: editor-rem(140);
+    padding: editor-rem(16);
+  }
+
+  .single-recruit__content-card-number {
+    align-items: center;
+    background: var(--navy);
+    border-radius: editor-rem(40);
+    color: var(--white);
+    display: flex;
+    font-size: max(editor-rem(20), 16px);
+    font-weight: 700;
+    height: editor-rem(40);
+    justify-content: center;
+    width: editor-rem(40);
+  }
+
+  .single-recruit__content-card-title {
+    color: var(--navy);
+    font-size: max(editor-rem(18), 14px);
+    font-weight: 700;
+    line-height: 150%;
+  }
+
+  // 画像ブロック：極端な縮小を防ぐ
+  .wp-block-image img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  // 求人スニペット系ショートコードのプレビュー時補足（REST 経由）
+  .techno-recruit-snippet-shortcode-hint {
+    background: #f0fafe;
+    border-left: 4px solid #004097;
+    color: #333232;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+
+    strong {
+      color: #004097;
+    }
+  }
+}

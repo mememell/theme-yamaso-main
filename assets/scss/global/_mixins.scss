@@ -1,0 +1,148 @@
+// breackpoint
+$breakpoints: (
+  sp: "screen and (max-width: 768px)",
+  pc: "screen and (min-width: 769px)",
+  smpc: "screen and (max-width: 1440px) and (min-width: 769px)",
+  xlpc: "screen and (min-width: 1441px)",
+);
+
+@mixin mq($bp) {
+  $query: map-get($breakpoints, $bp);
+
+  @if $query {
+    @media #{$query} {
+      @content;
+    }
+  } @else {
+    @error "Breakpoint `#{$bp}` not found in $breakpoints";
+  }
+}
+
+$baseFontSize: 10;
+
+@function rem($pixels) {
+  @return $pixels / $baseFontSize * 1rem;
+}
+
+@function em($pixels, $fontSize: $baseFontSize) {
+  @return $pixels / $fontSize * 1em;
+}
+
+@function px-to-vw($px, $base-vw: 1920) {
+  @return ($px / $base-vw) * 100 * 1vw;
+}
+
+@function lts-em($letter-spacing-px, $font-size-px) {
+  @return #{$letter-spacing-px / $font-size-px}em;
+}
+
+.sp-only {
+  display: none;
+
+  @include mq(sp) {
+    display: block;
+  }
+}
+
+.tab-only {
+  display: none;
+
+  @media (min-width: 769px) and (max-width: 1280px) {
+    display: block;
+  }
+}
+
+.pc-only {
+  display: block;
+
+  @include mq(sp) {
+    display: none;
+  }
+}
+
+.spbtm-only {
+  display: none;
+
+  @media (max-width: 350px) {
+    display: block;
+  }
+}
+
+// フォントサイズプレースホルダーセレクタ（10px〜200px）
+@for $size from 10 through 200 {
+  %font-#{$size} {
+    // PCサイズの最大値計算（元のサイズの80%または適切な最小値）
+    $min-size: max($size - 8, $size * 0.8);
+    font-size: max(rem($size), #{$min-size}px);
+    line-height: 1.5;
+    font-weight: 400;
+
+    // SPサイズの計算（元のサイズの70%程度、最小値を考慮）
+    $sp-size: max(floor($size * 0.7), $size - 12);
+
+    @include mq(sp) {
+      font-size: rem($sp-size);
+    }
+  }
+}
+
+// フォントサイズmixin（10px〜200px）
+// 使用例: @include font-size(40);
+@mixin font-size($size) {
+  @if $size < 10 or $size >200 {
+    @error "font-size mixin: $size must be between 10 and 200";
+  }
+
+  // PCサイズの最大値計算（元のサイズの80%または適切な最小値）
+  $min-size: max($size - 8, $size * 0.8);
+  font-size: max(rem($size), #{$min-size}px);
+  line-height: 1.5;
+  font-weight: 400;
+
+  // SPサイズの計算（元のサイズの70%程度、最小値を考慮）
+  $sp-size: max(floor($size * 0.7), $size - 12);
+
+  @include mq(sp) {
+    font-size: rem($sp-size);
+  }
+}
+
+// ========================================
+// ユーティリティ
+// ========================================
+
+@for $i from 0 through 10 {
+  $value: 10 + $i * 4;
+
+  .pt#{$value} {
+    padding-top: rem($value);
+  }
+
+  .pb#{$value} {
+    padding-bottom: rem($value);
+  }
+
+  .pl#{$value} {
+    padding-left: rem($value);
+  }
+
+  .pr#{$value} {
+    padding-right: rem($value);
+  }
+
+  .mt#{$value} {
+    margin-top: rem($value);
+  }
+
+  .mb#{$value} {
+    margin-bottom: rem($value);
+  }
+
+  .ml#{$value} {
+    margin-left: rem($value);
+  }
+
+  .mr#{$value} {
+    margin-right: rem($value);
+  }
+}

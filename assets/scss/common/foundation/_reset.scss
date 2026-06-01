@@ -1,0 +1,35 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+li {
+  text-decoration: none;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+:where(a),
+:where(img),
+:where(span) {
+  display: inline-block;
+}
+
+img {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+  height: auto;
+  vertical-align: top;
+  box-sizing: border-box;
+  object-fit: cover;
+}
+
+em {
+  font-style: normal;
+}

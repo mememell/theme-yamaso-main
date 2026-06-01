@@ -1,0 +1,33 @@
+// @import url("https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&display=swap");
+
+:root {
+  --white: #ffffff;
+  --black: #000;
+  --text: #595757;
+  --navy: #00336e;
+  --main: #00bcdd;
+  --brown: #BAAA85;
+  --red: #DE0F41;
+
+  --leading-trim: calc((1em - 1lh) / 2);
+  --notosans: "Noto Sans", sans-serif;
+  --alegreya-sans: "Alegreya Sans", sans-serif;
+}
+
+// color
+$black: var(--black);
+$white: var(--white);
+$text: var(--text);
+$navy: var(--navy);
+$main: var(--main);
+$brown: var(--brown);
+$red: var(--red);
+
+// 古い
+
+//font
+$leading-trim: var(--leading-trim);
+
+$alegreya-sans: var(--alegreya-sans);
+
+$notosans: var(--notosans);

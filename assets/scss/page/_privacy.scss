@@ -1,0 +1,217 @@
+@use "../global/" as *;
+
+.page-privacy {
+  .privacy {
+    &__inner {
+      padding-block: rem(40) rem(80);
+      padding-inline: rem(80);
+      @include mq(sp) {
+        padding: rem(24) rem(32) rem(40);
+      }
+    }
+    &__title-group {
+      display: flex;
+      justify-content: center;
+      gap: rem(16);
+      align-items: flex-end;
+      @include mq(sp) {
+        gap: rem(0);
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    &__title {
+      font-size: rem(80);
+      font-weight: 300;
+      font-family: $alegreya-sans;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        font-size: rem(48);
+        line-height: normal;
+      }
+    }
+    &__subtitle {
+      padding-block: rem(20);
+      font-size: max(rem(20), 16px);
+      font-weight: 500;
+      letter-spacing: lts-em(1, 20);
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      @include mq(sp) {
+        padding-block: rem(0);
+        font-size: rem(16);
+        line-height: 1;
+      }
+    }
+    &__content {
+      margin-top: rem(40);
+      max-width: 1120px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: rem(40);
+      @include mq(sp) {
+        margin-top: rem(22);
+        max-width: 100%;
+        gap: rem(28);
+      }
+    }
+    &__article {
+      display: flex;
+      flex-direction: column;
+      gap: rem(24);
+      @include mq(sp) {
+        gap: rem(16);
+      }
+    }
+    &__article-title {
+      font-size: max(rem(20), 18px);
+      font-weight: 700;
+      line-height: 150%;
+      color: $navy;
+      padding-block: rem(4) rem(8);
+      padding-inline: rem(8);
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+      }
+      @include mq(sp) {
+        font-size: rem(18);
+        white-space: nowrap;
+      }
+    }
+    &__text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 175%;
+      color: $text;
+      @include mq(sp) {
+        font-size: rem(14);
+      }
+    }
+    &__text-link {
+      transition: color 0.3s ease;
+      &:hover {
+        color: $navy;
+        transition: color 0.3s ease;
+      }
+    }
+    &__article-list {
+      li {
+        text-indent: hanging 1.3em;
+      }
+    }
+    &__note {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      @include mq(sp) {
+        align-items: flex-start;
+      }
+    }
+    &__article-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: rem(16);
+    }
+    &__article-item {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 150%;
+        color: $navy;
+        gap: rem(4);
+        @include mq(sp) {
+          font-size: rem(16);
+          display: flex;
+        }
+      }
+    }
+
+    &__tel {
+      color: $text;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 175%;
+      pointer-events: none;
+      text-decoration: underline;
+
+      @media (hover: none) and (pointer: coarse) {
+        pointer-events: auto;
+      }
+      @include mq(sp) {
+        font-size: rem(14);
+      }
+    }
+
+    &__text-indent {
+      display: block;
+      // text-indent: hanging 1.3em;
+      margin-left: 1em;
+    }
+    &__text-indent-2 {
+      display: block;
+      text-indent: hanging 1em;
+      margin-left: 1em;
+    }
+    &__button {
+      margin-top: rem(40);
+      width: 220px;
+      margin-inline: auto;
+      padding: rem(12) rem(24);
+      border: 1px solid $white;
+      background: linear-gradient(
+        90deg,
+        #00aae7 -9.59%,
+        #00aae7 4.58%,
+        #0087cd 39.24%,
+        #0054a6 96.35%,
+        #004097 124.41%,
+        #004097 130.73%
+      );
+      @include mq(sp) {
+        margin-top: rem(24);
+        width: rem(220);
+      }
+    }
+    &__link {
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: $white;
+      letter-spacing: lts-em(0.8, 16);
+    }
+  }
+}
