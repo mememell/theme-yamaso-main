@@ -1,0 +1,11 @@
+{
+  "name": "theme-yamaso-main",
+  "private": true,
+  "scripts": {
+    "build:css": "sass assets/scss:assets/css --style=expanded --no-source-map",
+    "watch:css": "sass assets/scss:assets/css --watch --style=expanded --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "1.77.8"
+  }
+}

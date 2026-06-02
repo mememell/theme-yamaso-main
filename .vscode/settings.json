@@ -1,3 +1,6 @@
 {
-"dartsass.targetDirectory": "./assets/css"
-} 
+  "task.allowAutomaticTasks": "on",
+  "npm.packageManager": "npm",
+  "npm.autoDetect": "on",
+  "npm.enableScriptExplorer": true
+}

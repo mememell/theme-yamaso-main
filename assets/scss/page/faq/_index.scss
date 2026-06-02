@@ -1,0 +1,168 @@
+@use "../../global/" as *;
+
+.page-faq {
+  padding-block: rem(230);
+
+  &__content {
+    background: $white;
+    background: pink;
+    border-radius: rem(100) rem(100) 0 0;
+  }
+
+  &__content-inner {
+    max-width: calc(1060px + rem(160));
+    width: 100%;
+    margin-top: rem(45);
+    margin-inline: auto;
+    padding-inline: rem(80);
+    padding-block: rem(140);
+  }
+
+  &__links {
+    display: flex;
+  }
+
+  &__link {
+    padding: 0 rem(20) rem(10);
+    transition: color 0.3s ease;
+    cursor: pointer;
+    position: relative;
+
+    p {
+      font-size: rem(20);
+      font-weight: 600;
+      color: #C1C1C1;
+    }
+
+    &:hover {
+
+      &::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        background: $red;
+        bottom: 0;
+        left: 0;
+      }
+
+      p {
+        color: $black;
+      }
+    }
+  }
+
+  &__wrapper {
+    margin-top: rem(75);
+
+    &-title {
+      font-size: rem(24);
+      font-weight: 600;
+      color: $black;
+      text-align: center;
+    }
+  }
+
+  &__item {
+    background: #F7F5F2;
+    padding: rem(22) rem(30) rem(23) rem(25);
+
+    &:first-of-type {
+      margin-top: rem(33);
+    }
+
+    &:nth-of-type(n+2) {
+      margin-top: rem(22);
+    }
+  }
+
+  &__q {
+    font-size: rem(18);
+    font-weight: 700;
+    line-height: calc(26 / 18);
+    color: $black;
+    padding-left: rem(37);
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &::before {
+      content: "Q.";
+      position: absolute;
+      color: $red;
+      font-size: rem(24);
+      font-weight: 700;
+      line-height: calc(35 / 24);
+      left: 0;
+      top: 42%;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: rem(20);
+    height: rem(20);
+    transition: transform 0.3s ease;
+    z-index: 1;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0 0;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: rem(4);
+      background: $red;
+      transition: 0.3s ease;
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+  }
+
+  &__a {
+    font-size: rem(16);
+    font-weight: 400;
+    line-height: calc(24 / 16);
+    margin-top: rem(23);
+    padding: rem(21) rem(62) 0;
+    
+  }
+
+  &__item[open] {
+    .page-faq__icon::after {
+      rotate: 0deg;
+    }
+    .page-faq__q::after {
+      content: "";
+      position: absolute;
+      height: 1px;
+      width: 100%;
+    background: repeating-linear-gradient(
+      to right,
+      #C1C1C1 0,
+      #C1C1C1 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    left: 0;
+    bottom: rem(-23);
+    }
+  }
+
+}
+
+.panel {
+  display: none;
+
+  &.active {
+    display: block;
+  }
+}
