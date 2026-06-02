@@ -28,22 +28,30 @@
     cursor: pointer;
     position: relative;
 
-    p {
-      font-size: rem(20);
-      font-weight: 600;
-      color: #C1C1C1;
-    }
-
-    &:hover {
-
-      &::before {
-        content: "";
+    &::before {
+      content: "";
         position: absolute;
         width: 100%;
         height: 3px;
         background: $red;
         bottom: 0;
         left: 0;
+
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s ease;
+    }
+
+    p {
+      font-size: rem(20);
+      font-weight: 600;
+      color: #C1C1C1;
+    }
+
+    &.active {
+
+      &::before {
+        transform: scaleX(1);
       }
 
       p {
